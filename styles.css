@@ -156,6 +156,40 @@ button { font: inherit; color: inherit; }
 }
 .theme-icons { color: var(--background-color); }
 
+/* Selector de idioma (junto al toggle de tema) */
+.lang-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 1.5rem;
+  padding: var(--border-width--main);
+  border: 0;
+  border-radius: var(--radius--round);
+  background: white;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: .68rem;
+  font-weight: 500;
+}
+body[data-theme="light"] .lang-toggle { background: black; }
+.lang-opt {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 100%;
+  border-radius: var(--radius--round);
+  color: #000;
+  transition: color .3s ease, background-color .3s ease;
+}
+body[data-theme="light"] .lang-opt { color: #fff; }
+.lang-toggle[data-lang="en"] .lang-opt[data-opt="en"],
+.lang-toggle[data-lang="es"] .lang-opt[data-opt="es"] { background: black; color: #fff; }
+body[data-theme="light"] .lang-toggle[data-lang="en"] .lang-opt[data-opt="en"],
+body[data-theme="light"] .lang-toggle[data-lang="es"] .lang-opt[data-opt="es"] { background: white; color: #000; }
+
 /* ---------- 3. Navigation ---------- */
 .nav_1_wrap {
   z-index: 1000;

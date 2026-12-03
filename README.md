@@ -11,6 +11,7 @@ web/
 ├── index.html          # Contenido de todas las secciones
 ├── styles.css          # Estilos (tokens de tema claro/oscuro al inicio)
 ├── script.js           # Tema, canvas del hero, navegación, pestañas, diagramas
+├── i18n.js             # Traducción al español (botón EN | ES)
 ├── icon.jpeg           # Favicon / imagen para redes
 ├── assets/
 │   ├── icons/          # Íconos SVG de herramientas (locales, sin CDN)
@@ -75,6 +76,20 @@ certificación **dentro** de esa lista:
   `assets/icons/` (por ejemplo `azure.svg`).
 
 Hay una plantilla igual en un comentario justo encima del bloque, en `index.html`.
+
+## Idioma (EN | ES)
+
+El sitio está escrito en inglés en `index.html`. El botón **EN | ES** (junto al de
+tema) lo cambia a español usando las traducciones de `i18n.js`, que son pares
+`"texto en inglés": "texto en español"`. El idioma elegido se recuerda, y también
+puedes compartir un enlace directo: `…/web/?lang=es` o `…/web/?lang=en`.
+
+- **Cambias un texto en `index.html`:** busca el texto viejo en `i18n.js` y
+  actualiza la clave (la parte izquierda) y su traducción.
+- **Añades un texto nuevo** (por ejemplo, una certificación): agrega su par en `i18n.js`.
+  Si no lo haces, en español se mostrará en inglés; no se rompe nada.
+- Para ver qué textos no tienen traducción, abre la consola del navegador
+  (F12) y ejecuta `__i18nMissing()`.
 
 ## Cómo añadir un ícono de herramienta
 
