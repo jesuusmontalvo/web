@@ -2,11 +2,22 @@
 <html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
-  <script>document.documentElement.classList.remove('no-js');</script>
+  <script>
+    /* Antes del primer pintado: idioma y tema por defecto (español, claro) sin parpadeo */
+    (function (d) {
+      d.classList.remove('no-js');
+      var lang = 'es', q = new URLSearchParams(location.search).get('lang');
+      try { lang = q === 'es' || q === 'en' ? q : (localStorage.getItem('lang') || 'es'); } catch (e) {}
+      if (lang === 'es') {
+        d.classList.add('i18n-pending');
+        setTimeout(function () { d.classList.remove('i18n-pending'); }, 1500);
+      }
+    })(document.documentElement);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jesús Montalvo · Data Engineer — Microsoft Fabric, Azure, PySpark</title>
   <meta name="description" content="Data Engineer modernizing legacy analytics platforms into Lakehouse architectures on Microsoft Fabric and Azure, and building AI tools (MCP servers, NL→SQL agents) on top of the data platform.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://jesuusmontalvo.github.io/web/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jesús Montalvo · Data Engineer">
@@ -20,6 +31,13 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <script>
+    (function (b) {
+      var t = 'light';
+      try { t = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+      b.dataset.theme = t;
+    })(document.body);
+  </script>
   <a class="skip-link" href="#about">Skip to content</a>
 
   <!-- ===================== HERO (zona protegida: canvas de red neuronal) ===================== -->

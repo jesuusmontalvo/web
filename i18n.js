@@ -337,14 +337,17 @@ const ES = {
     }
   }
 
-  let lang = 'en';
+  // Idioma por defecto: español. Prioridad: ?lang= en la URL > elección guardada > español.
+  let lang = 'es';
   const fromUrl = new URLSearchParams(location.search).get('lang');
   try {
+    const saved = localStorage.getItem('lang');
     if (fromUrl === 'es' || fromUrl === 'en') lang = fromUrl;
-    else if (localStorage.getItem('lang') === 'es') lang = 'es';
+    else if (saved === 'es' || saved === 'en') lang = saved;
   } catch (e) { /* almacenamiento no disponible */ }
   if (lang === 'es') applyLang('es');
   else if (langBtn) langBtn.dataset.lang = 'en';
+  document.documentElement.classList.remove('i18n-pending');
 
   langBtn?.addEventListener('click', () => {
     lang = lang === 'es' ? 'en' : 'es';

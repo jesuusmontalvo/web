@@ -96,6 +96,9 @@ button { font: inherit; color: inherit; }
   border-radius: 4px;
 }
 
+/* mientras se aplica la traducción al español (ver <head> e i18n.js) */
+html.i18n-pending body { visibility: hidden; }
+
 .skip-link {
   position: absolute;
   left: 1rem;

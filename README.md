@@ -79,10 +79,17 @@ Hay una plantilla igual en un comentario justo encima del bloque, en `index.html
 
 ## Idioma (EN | ES)
 
-El sitio está escrito en inglés en `index.html`. El botón **EN | ES** (junto al de
-tema) lo cambia a español usando las traducciones de `i18n.js`, que son pares
-`"texto en inglés": "texto en español"`. El idioma elegido se recuerda, y también
-puedes compartir un enlace directo: `…/web/?lang=es` o `…/web/?lang=en`.
+Por defecto el sitio se muestra **en español y en modo claro**. Si el visitante elige
+otro idioma o tema, su elección se recuerda en su navegador.
+
+El texto base está en inglés en `index.html` y la versión en español sale de
+`i18n.js`, que son pares `"texto en inglés": "texto en español"`. El botón **EN | ES**
+(junto al de tema) cambia entre ambos. Enlaces directos: `…/web/?lang=en` (inglés) o
+`…/web/?lang=es` (español).
+
+Para cambiar los valores por defecto: el idioma está en `i18n.js` (`let lang = 'es'`) y
+en el script del `<head>` de `index.html`; el tema en `script.js` (`initialTheme`) y en el
+script justo después de `<body>`.
 
 - **Cambias un texto en `index.html`:** busca el texto viejo en `i18n.js` y
   actualiza la clave (la parte izquierda) y su traducción.

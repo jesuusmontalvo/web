@@ -21,10 +21,13 @@ function applyTheme(theme) {
   if (themeMeta) themeMeta.setAttribute('content', isDark ? '#000000' : '#ffffff');
 }
 
+// Tema por defecto: claro. Si el visitante ya eligió uno, se respeta.
+let initialTheme = 'light';
 try {
   const saved = localStorage.getItem('theme');
-  if (saved === 'light' || saved === 'dark') applyTheme(saved);
+  if (saved === 'light' || saved === 'dark') initialTheme = saved;
 } catch (e) { /* almacenamiento no disponible */ }
+applyTheme(initialTheme);
 
 toggleButton.addEventListener('click', () => {
   const next = body.dataset.theme === "dark" ? "light" : "dark";
