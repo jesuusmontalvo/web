@@ -1,126 +1,840 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
+  <script>document.documentElement.classList.remove('no-js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
-  <title>Jesus Montalvo Olazabal</title>
+  <title>Jesús Montalvo · Data Engineer — Microsoft Fabric, Azure, PySpark</title>
+  <meta name="description" content="Data Engineer modernizing legacy analytics platforms into Lakehouse architectures on Microsoft Fabric and Azure, and building AI tools (MCP servers, NL→SQL agents) on top of the data platform.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://jesuusmontalvo.github.io/web/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jesús Montalvo · Data Engineer">
+  <meta property="og:description" content="Lakehouse platforms on Microsoft Fabric & Azure · PySpark · SQL · Power BI · AI for data.">
+  <meta property="og:url" content="https://jesuusmontalvo.github.io/web/">
+  <meta property="og:image" content="https://jesuusmontalvo.github.io/web/icon.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/jpeg" href="icon.jpeg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="section-with-canvas">
-    <canvas id="background"></canvas>
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  <!-- ===================== HERO (zona protegida: canvas de red neuronal) ===================== -->
+  <div class="section-with-canvas" id="top">
+    <canvas id="background" aria-hidden="true"></canvas>
     <div data-theme="light" class="nav_1_wrap">
         <div class="navbar-container">
-          <div class="navbar-wrapper">
+          <nav class="navbar-wrapper" aria-label="Main">
+            <a href="#top" class="brand" aria-label="Back to top">JM<span>.</span></a>
             <div class="div-block-104">
-              <a href="#screen-2" class="about-link">
-                <button id="experiencia_profesional" class="modern-button">Experiencia Profesional</button>
-              </a>
-              <div id="theme-toggle-btn" tr-color-toggle class="theme-toggle-btn" style="opacity: 1;">
+              <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+              <ul class="nav-links" id="nav-links">
+                <li><a class="nav-link" href="#about">About</a></li>
+                <li><a class="nav-link about-link" href="#experience" id="experiencia_profesional">Experience</a></li>
+                <li><a class="nav-link" href="#projects">Projects</a></li>
+                <li><a class="nav-link" href="#skills">Skills</a></li>
+                <li><a class="nav-link" href="#education">Education</a></li>
+                <li><a class="nav-link" href="#contact">Contact</a></li>
+                <li><a class="nav-link nav-link--cv" href="assets/cv/Jesus-Montalvo-CV.pdf" data-cv target="_blank" rel="noopener">CV</a></li>
+              </ul>
+              <button type="button" id="theme-toggle-btn" tr-color-toggle class="theme-toggle-btn" style="opacity: 1;" aria-label="Toggle light / dark theme" aria-pressed="true">
                 <div id="slicer" class="div-block-106"></div>
                 <div class="div-block-107">
                   <div class="div-block-109">
-                    <svg id="moon_icon" width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="theme-icons"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278zM4.858 1.311A7.269 7.269 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.316 7.316 0 0 0 5.205-2.162c-.337.042-.68.063-1.029.063-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286z" fill="currentColor"></path><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z" fill="currentColor"></path></svg>
+                    <svg id="moon_icon" width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="theme-icons" aria-hidden="true"><path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278zM4.858 1.311A7.269 7.269 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.316 7.316 0 0 0 5.205-2.162c-.337.042-.68.063-1.029.063-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286z" fill="currentColor"></path><path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z" fill="currentColor"></path></svg>
                   </div>
                   <div class="div-block-109">
-                    <svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="theme-icons"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z" fill="currentColor"></path></svg>
+                    <svg width="100%" height="100%" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="theme-icons" aria-hidden="true"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z" fill="currentColor"></path></svg>
                   </div>
                 </div>
-              </div>
+              </button>
             </div>
-          </div>
+          </nav>
         </div>
     </div>
     <header class="header">
       <div class="container">
-        <header class="header">
-            <h1 class="title">Jesus Fernando Montalvo Olazabal</h1>
-            <p class="subtitle">Jr. Machine Learning Engineer, Jr. Data Scientist y Br. en Matemáticas</p>
-          </header>
-          <section class="links">
+        <div class="hero-copy">
+            <p class="hero-eyebrow">Data Engineer <span aria-hidden="true">·</span> Lima, Peru <span aria-hidden="true">·</span> Remote</p>
+            <h1 class="title">Jesús Fernando Montalvo Olazabal</h1>
+            <p class="subtitle">Microsoft Fabric <span aria-hidden="true">·</span> Azure <span aria-hidden="true">·</span> PySpark <span aria-hidden="true">·</span> SQL <span aria-hidden="true">·</span> Power BI</p>
+            <p class="hero-tagline">I modernize legacy analytics platforms into Lakehouse architectures and build AI tools on top of the data platform.</p>
+        </div>
+          <section class="links" aria-label="Profiles">
             <a class="button" href="https://github.com/jesuusmontalvo" target="_blank" rel="noopener">
-              <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.55 7.55 0 0 1 4.01 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
               </svg>
               GitHub
             </a>
             <a class="button" href="https://www.linkedin.com/in/jesus-fernando-montalvo-olazabal/" target="_blank" rel="noopener">
-              <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/>
               </svg>
               LinkedIn
             </a>
-            <a class="button" href="mailto:jfmo.montalvo@gmail.com" target="_blank" rel="noopener">
-              <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+            <a class="button" href="mailto:jfmo.montalvo@gmail.com">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383l-4.758 2.855L15 11.114v-5.73zm-.034 6.878L9.271 8.82 8 9.583 6.728 8.82l-5.694 3.44A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.739zM1 11.114l4.758-2.876L1 5.383v5.73z"/>
               </svg>
               Email
             </a>
             <a class="button" href="https://www.youtube.com/@DevFernando" target="_blank" rel="noopener">
-              <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.007 2.007 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.007 2.007 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31.4 31.4 0 0 1 0 7.68v-.122C.002 7.343.01 6.6.064 5.78l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.007 2.007 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A99.788 99.788 0 0 1 7.858 2h.193zM6.4 5.209v4.818l4.157-2.408L6.4 5.209z"/>
               </svg>
               YouTube
             </a>
             <a class="button" href="https://www.kaggle.com/fernandomontalvo" target="_blank" rel="noopener">
-              <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 32 32">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 32 32" aria-hidden="true">
                   <defs>
                     <clipPath id="A">
                       <use xlink:href="#B"/>
                     </clipPath>
                     <path id="B" d="M31.5 15.978h289v130.044h-289z"/>
                   </defs>
-                  <path transform="matrix(.527027 0 0 .527027 -30.632288 -22.45559)" clip-path="url(#A)" d="M105.75 102.968c-.06.238-.298.357-.713.357H97.1c-.477 0-.89-.208-1.248-.625L82.746 86.028l-3.655 3.477v12.93c0 .595-.298.892-.892.892h-6.152c-.595 0-.892-.297-.892-.892V43.5c0-.593.297-.89.892-.89H78.2c.594 0 .892.298.892.89v36.288l15.692-15.87c.416-.415.832-.624 1.248-.624h8.204c.356 0 .593.15.713.445.12.357.09.624-.09.803L88.274 80.588l17.297 21.488c.237.238.297.535.18.892" fill="#ffffff"/>
+                  <path transform="matrix(.527027 0 0 .527027 -30.632288 -22.45559)" clip-path="url(#A)" d="M105.75 102.968c-.06.238-.298.357-.713.357H97.1c-.477 0-.89-.208-1.248-.625L82.746 86.028l-3.655 3.477v12.93c0 .595-.298.892-.892.892h-6.152c-.595 0-.892-.297-.892-.892V43.5c0-.593.297-.89.892-.89H78.2c.594 0 .892.298.892.89v36.288l15.692-15.87c.416-.415.832-.624 1.248-.624h8.204c.356 0 .593.15.713.445.12.357.09.624-.09.803L88.274 80.588l17.297 21.488c.237.238.297.535.18.892" fill="currentColor"/>
                 </svg>
               Kaggle
-            </a>       
+            </a>
+            <a class="button button--accent" href="assets/cv/Jesus-Montalvo-CV.pdf" data-cv target="_blank" rel="noopener">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M7 11l5 5l5-5"/><path d="M12 4v12"/></svg>
+              CV
+            </a>
           </section>
+          <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span></a>
       </div>
     </header>
   </div>
+
   <main>
-    <section id="screen-2" class="screen screen-2">
-      <header class="professional-header">
-        <div class="header-content">
-          <h1>EXPERIENCIA PROFESIONAL</h1>
+    <!-- ===================== 01 ABOUT ===================== -->
+    <section id="about" class="section">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span>01</span> About</p>
+          <h2>From legacy warehouses to Lakehouse platforms — and AI on top of them.</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p class="lead">Data Engineer with a background in <strong>Mathematics</strong>. I design and modernize data platforms on <strong>Microsoft Fabric</strong> and <strong>Azure</strong>, migrating legacy stacks — Azure Synapse, SQL Server, SSIS and Qlik — to <strong>Medallion Lakehouse</strong> architectures.</p>
+            <p>My day-to-day toolkit is PySpark, Azure Data Factory and Fabric pipelines, advanced SQL, dimensional modeling and Power BI semantic models — decoupled from the physical source so the platform can evolve without breaking reports.</p>
+            <p>I also build <strong>AI tooling for data work</strong>: my own Model Context Protocol (MCP) servers and NL→SQL data agents. I'm growing towards Machine Learning Engineering.</p>
+          </div>
+
+          <dl class="facts reveal">
+            <div><dt>Current role</dt><dd>Data Engineer · Los Portales</dd></div>
+            <div><dt>Focus</dt><dd>Fabric · Azure · PySpark · SQL · Power BI</dd></div>
+            <div><dt>Based in</dt><dd>Lima, Peru (UTC−5) · remote / hybrid</dd></div>
+            <div><dt>Languages</dt><dd>Spanish (native) · English (B2)</dd></div>
+            <div><dt>Education</dt><dd>Bachelor's in Mathematics · UNMSM</dd></div>
+            <div><dt>Open to</dt><dd>Data · Analytics · BI · ML / AI Engineer</dd></div>
+          </dl>
         </div>
-      </header>
-      <section id="screen-2" >
-        <section class="experience-section">
-          <div class="container-section">
-            <div class="tabs">
-              <button class="tab active" data-tab="l1ml">AENZA - Linea 1 Metro de Lima</button>
-              <button class="tab" data-tab="bn">Banco de la Nación</button>
+
+        <ul class="pillars">
+          <li class="pillar reveal">
+            <div class="pillar-icons"><img src="assets/icons/fabric.svg" alt=""><img src="assets/icons/spark.svg" alt=""><img src="assets/icons/sap.svg" alt=""></div>
+            <h3>Data platform modernization</h3>
+            <p>Lakehouse Medallion on Fabric, Synapse → Fabric migration, SAP ingestion, CI/CD across DEV/QA/PRD.</p>
+          </li>
+          <li class="pillar reveal">
+            <div class="pillar-icons"><img src="assets/icons/powerbi.svg" alt=""><img src="assets/icons/star-schema.svg" alt=""><img src="assets/icons/sqlserver.svg" alt=""></div>
+            <h3>Analytics engineering &amp; BI</h3>
+            <p>Dimensional models, semantic models, DAX, and Power BI governance at organization scale.</p>
+          </li>
+          <li class="pillar reveal">
+            <div class="pillar-icons"><img src="assets/icons/claude.svg" alt=""><img src="assets/icons/mcp.svg" alt=""><img src="assets/icons/tensorflow.svg" alt=""></div>
+            <h3>AI applied to data</h3>
+            <p>MCP servers for Claude, NL→SQL data agents, and a deep-learning OCR model in production.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 02 EXPERIENCE ===================== -->
+    <section id="experience" class="section section--alt">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span>02</span> Professional experience</p>
+          <h2>From automation to BI, to designing data platforms.</h2>
+        </header>
+
+        <div class="xp reveal">
+          <div class="xp-rail" role="tablist" aria-label="Positions" aria-orientation="vertical">
+            <button class="tab xp-tab active" role="tab" id="tab-lp" aria-controls="panel-lp" aria-selected="true" data-tab="panel-lp">
+              <span class="xp-dot is-current" aria-hidden="true"></span>
+              <span class="xp-when">Sep 2025 — Present</span>
+              <span class="xp-role">Data Engineer</span>
+              <span class="xp-company">Los Portales</span>
+            </button>
+            <button class="tab xp-tab" role="tab" id="tab-aenza" aria-controls="panel-aenza" aria-selected="false" tabindex="-1" data-tab="panel-aenza">
+              <span class="xp-dot" aria-hidden="true"></span>
+              <span class="xp-when">Feb 2024 — Sep 2025</span>
+              <span class="xp-role">Data Analyst</span>
+              <span class="xp-company">AENZA</span>
+            </button>
+            <button class="tab xp-tab" role="tab" id="tab-bn" aria-controls="panel-bn" aria-selected="false" tabindex="-1" data-tab="panel-bn">
+              <span class="xp-dot" aria-hidden="true"></span>
+              <span class="xp-when">Apr 2023 — Feb 2024</span>
+              <span class="xp-role">Junior Data Analyst</span>
+              <span class="xp-company">Banco de la Nación</span>
+            </button>
+          </div>
+
+          <div class="xp-panels">
+            <!-- Los Portales -->
+            <article class="tab-section-content xp-panel active" role="tabpanel" id="panel-lp" aria-labelledby="tab-lp" tabindex="0">
+              <header class="xp-head">
+                <div>
+                  <h3>Data Engineer <span>· Los Portales</span></h3>
+                  <p class="xp-meta">Real estate · Sep 2025 — Present · <span class="duration" data-start="2025-09"></span></p>
+                </div>
+                <span class="badge badge--live">Current</span>
+              </header>
+              <p class="xp-summary">Designing and implementing Lakehouse architectures on Microsoft Fabric and migrating the analytics platform from Azure Synapse to a Medallion (Bronze / Silver / Gold) design.</p>
+
+              <div class="xp-groups">
+                <div class="xp-group">
+                  <h4><img src="assets/icons/fabric.svg" alt=""> Platform &amp; pipelines</h4>
+                  <ul class="ticks">
+                    <li>Migrated Synapse stored procedures to Spark notebooks on Fabric, orchestrated with Fabric pipelines.</li>
+                    <li>Built end-to-end <strong>SAP R/3 → Fabric</strong> ingestion: dynamic SSIS packages → Parquet on ADLS → Dataflows Gen2 → Lakehouse.</li>
+                    <li>Metadata-driven ingestion and CI/CD across DEV / QA / PRD with Git and Deployment Pipelines.</li>
+                    <li>PySpark ETL/ELT kept decoupled from vendor-specific cloud services.</li>
+                  </ul>
+                </div>
+                <div class="xp-group">
+                  <h4><img src="assets/icons/powerbi.svg" alt=""> BI &amp; migrations</h4>
+                  <ul class="ticks">
+                    <li>Migrated the Treasury analytics platform from Qlik / Synapse to Power BI on Fabric, including an <strong>anti-money-laundering regulatory report</strong>.</li>
+                    <li>Guarantee Funds semantic model: automated control of <strong>~S/ 11.4 M across 2,000+ records</strong> previously tracked in Excel.</li>
+                    <li>Bank guarantee letters report integrated with SAP and SharePoint: active position, budget vs. actual, credit lines, fees and expiry alerts.</li>
+                    <li>Fixed and optimized high-traffic commercial reports: average prices, price per m², discounts and stock deviations.</li>
+                  </ul>
+                </div>
+                <div class="xp-group">
+                  <h4><img src="assets/icons/mcp.svg" alt=""> Governance &amp; AI</h4>
+                  <ul class="ticks">
+                    <li>Power BI governance at scale: inventory, measure audit, cross-workspace lineage and naming standards; workspaces versioned in Git on Azure DevOps.</li>
+                    <li>Three read-only <strong>MCP servers</strong> and NL→SQL data agents over corporate data.</li>
+                    <li>Root-cause analysis and stored-procedure optimization on the Synapse DWH and the Fabric Lakehouse.</li>
+                    <li>Scrum in Jira: backlog → refinement → development → data validation → tech approval → close.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <ul class="chips" aria-label="Stack">
+                <li class="chip"><img src="assets/icons/fabric.svg" alt="">Microsoft Fabric</li>
+                <li class="chip"><img src="assets/icons/spark.svg" alt="">PySpark</li>
+                <li class="chip"><img src="assets/icons/synapse.svg" alt="">Azure Synapse</li>
+                <li class="chip"><img src="assets/icons/adf.svg" alt="">Data Factory</li>
+                <li class="chip"><img src="assets/icons/ssis.svg" alt="">SSIS</li>
+                <li class="chip"><img src="assets/icons/sap.svg" alt="">SAP</li>
+                <li class="chip"><img src="assets/icons/powerbi.svg" alt="">Power BI</li>
+                <li class="chip"><img src="assets/icons/azuredevops.svg" alt="">Azure DevOps</li>
+                <li class="chip"><img src="assets/icons/python.svg" alt="">Python</li>
+              </ul>
+              <p class="xp-links">Case studies: <a href="#case-fabric">Fabric migration</a> · <a href="#case-mcp">MCP servers</a> · <a href="#case-governance">Power BI governance</a></p>
+            </article>
+
+            <!-- AENZA -->
+            <article class="tab-section-content xp-panel" role="tabpanel" id="panel-aenza" aria-labelledby="tab-aenza" tabindex="0" hidden>
+              <header class="xp-head">
+                <div>
+                  <h3>Data Analyst <span>· AENZA</span></h3>
+                  <p class="xp-meta">Infrastructure · train maintenance · Feb 2024 — Sep 2025 · <span class="duration" data-start="2024-02" data-end="2025-09"></span></p>
+                </div>
+              </header>
+              <p class="xp-summary">Data engineering and BI solutions to control costs, inventories and productivity, on Microsoft Fabric, SQL Server / SSIS, Python and Power BI.</p>
+
+              <div class="kpis">
+                <div class="kpi"><strong>−60%</strong><span>dashboard load time</span></div>
+                <div class="kpi"><strong>&gt;95%</strong><span>precision on budget deviations</span></div>
+                <div class="kpi"><strong>&gt;80%</strong><span>less manual digitization time</span></div>
+              </div>
+
+              <ul class="ticks">
+                <li>Designed an <strong>ELT architecture on Fabric</strong> (Dataflows Gen2, Lakehouse, optimized T-SQL views materialized as tables) that cut dashboard load time by 60%.</li>
+                <li>Built SQL Server + SSIS ETL processes: stored procedures, views, scheduled jobs, indexes and statistics.</li>
+                <li>Cost, inventory and man-hour dashboards that identified budget deviations with over 95% precision.</li>
+                <li>Developed a <strong>deep-learning OCR</strong> solution that reduced manual digitization time by more than 80%, feeding BI reports.</li>
+                <li>Automated tasks with Python and Power Automate; parallelized workflows on Hyper-V and AWS WorkSpaces.</li>
+              </ul>
+
+              <ul class="chips" aria-label="Stack">
+                <li class="chip"><img src="assets/icons/fabric.svg" alt="">Microsoft Fabric</li>
+                <li class="chip"><img src="assets/icons/dataflows.svg" alt="">Dataflows Gen2</li>
+                <li class="chip"><img src="assets/icons/sqlserver.svg" alt="">SQL Server</li>
+                <li class="chip"><img src="assets/icons/ssis.svg" alt="">SSIS</li>
+                <li class="chip"><img src="assets/icons/powerbi.svg" alt="">Power BI</li>
+                <li class="chip"><img src="assets/icons/python.svg" alt="">Python</li>
+                <li class="chip"><img src="assets/icons/tensorflow.svg" alt="">TensorFlow</li>
+                <li class="chip"><img src="assets/icons/opencv.svg" alt="">OpenCV</li>
+                <li class="chip"><img src="assets/icons/powerautomate.svg" alt="">Power Automate</li>
+              </ul>
+              <p class="xp-links">Case studies: <a href="#case-ocr">Deep-learning OCR</a> · <a href="#more-train">Train maintenance BI</a></p>
+            </article>
+
+            <!-- Banco de la Nación -->
+            <article class="tab-section-content xp-panel" role="tabpanel" id="panel-bn" aria-labelledby="tab-bn" tabindex="0" hidden>
+              <header class="xp-head">
+                <div>
+                  <h3>Junior Data Analyst <span>· Banco de la Nación</span></h3>
+                  <p class="xp-meta">Banking · Apr 2023 — Feb 2024 · <span class="duration" data-start="2023-04" data-end="2024-02"></span></p>
+                </div>
+              </header>
+              <p class="xp-summary">ETL, database administration and reporting that increased the productivity of the IT Management division.</p>
+              <ul class="ticks">
+                <li>Designed an <strong>incident management system</strong> (Access + SharePoint) with automated reports for auditors — SBS, Contraloría, KPMG and EY.</li>
+                <li>Built an executive dashboard in Power BI.</li>
+                <li>Automated SLA control for outsourced services with VBA, centralizing information and reducing manual errors.</li>
+              </ul>
+              <ul class="chips" aria-label="Stack">
+                <li class="chip"><img src="assets/icons/powerbi.svg" alt="">Power BI</li>
+                <li class="chip"><img src="assets/icons/access.svg" alt="">MS Access</li>
+                <li class="chip"><img src="assets/icons/sharepoint.svg" alt="">SharePoint</li>
+                <li class="chip"><img src="assets/icons/vba.svg" alt="">VBA</li>
+                <li class="chip"><img src="assets/icons/excel.svg" alt="">Excel</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 PROJECTS ===================== -->
+    <section id="projects" class="section section--projects">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span>03</span> Featured engineering projects</p>
+          <h2>Case studies from production work.</h2>
+          <p class="section-intro">Real problems, the architecture I built, and what changed. Internal names and data are omitted.</p>
+        </header>
+
+        <nav class="case-index reveal" aria-label="Case studies">
+          <a href="#case-fabric"><img src="assets/icons/fabric.svg" alt="">Platform architecture</a>
+          <a href="#case-mcp"><img src="assets/icons/mcp.svg" alt="">AI engineering</a>
+          <a href="#case-governance"><img src="assets/icons/powerbi.svg" alt="">Analytics at scale</a>
+          <a href="#case-ocr"><img src="assets/icons/tensorflow.svg" alt="">Machine learning</a>
+          <a href="#more"><img src="assets/icons/sitemap.svg" alt="">More work</a>
+          <a href="#lab"><img src="assets/icons/cpu.svg" alt="">Personal lab</a>
+        </nav>
+
+        <!-- CASE 1 — FABRIC MIGRATION -->
+        <article class="case reveal" id="case-fabric">
+          <header class="case-head">
+            <p class="case-kind"><img src="assets/icons/medallion.svg" alt="">Data platform architecture · Los Portales</p>
+            <h3>Synapse → Microsoft Fabric: modernizing the analytics platform</h3>
+          </header>
+
+          <div class="case-cols">
+            <div><h4>Context</h4><p>The analytics platform ran on Azure Synapse and SQL Server, with business logic in stored procedures and SAP as a core source.</p></div>
+            <div><h4>Solution</h4><p>A Medallion Lakehouse on Fabric: stored procedures rewritten as Spark notebooks, metadata-driven ingestion, and promotion across DEV / QA / PRD.</p></div>
+          </div>
+
+          <div class="arch" data-arch>
+            <p class="arch-hint">Select a component to see what I built there.</p>
+            <div class="arch-flow">
+              <div class="arch-stage">
+                <p class="arch-label">Sources</p>
+                <button type="button" class="node" data-detail="ERP source. Extracted with dynamically generated SSIS packages and landed as Parquet."><img src="assets/icons/sap.svg" alt="">SAP R/3</button>
+                <button type="button" class="node" data-detail="SAP source ingested through the metadata-driven ingestion framework."><img src="assets/icons/sap.svg" alt="">SAP Datasphere</button>
+                <button type="button" class="node" data-detail="Relational source ingested through the metadata-driven ingestion framework."><img src="assets/icons/sqlserver.svg" alt="">SQL Server</button>
+                <button type="button" class="node" data-detail="New business fields from Salesforce incorporated into the pipeline."><img src="assets/icons/salesforce.svg" alt="">Salesforce</button>
+              </div>
+              <div class="arch-stage">
+                <p class="arch-label">Ingestion</p>
+                <button type="button" class="node" data-detail="SSIS project that generates extraction packages dynamically, persisting SAP data as Parquet in Azure Data Lake Storage."><img src="assets/icons/ssis.svg" alt="">Dynamic SSIS</button>
+                <button type="button" class="node" data-detail="Ingestion driven by metadata configuration instead of per-table code."><img src="assets/icons/sitemap.svg" alt="">Metadata-driven</button>
+                <button type="button" class="node" data-detail="Dataflows Gen2 consume the Parquet files from ADLS and load them into the Fabric Lakehouse."><img src="assets/icons/dataflows.svg" alt="">Dataflows Gen2</button>
+              </div>
+              <div class="arch-stage">
+                <p class="arch-label">Landing</p>
+                <button type="button" class="node" data-detail="Azure Data Lake Storage Gen2 as the landing zone, in Parquet format."><img src="assets/icons/adls.svg" alt="">ADLS Gen2<small>Parquet</small></button>
+              </div>
+              <div class="arch-stage arch-stage--lake">
+                <p class="arch-label">Lakehouse · Medallion</p>
+                <button type="button" class="node node--bronze" data-detail="Bronze: raw data as ingested from each source."><span class="tier"></span>Bronze</button>
+                <button type="button" class="node node--silver" data-detail="Silver: transformation, validation and data quality in PySpark notebooks — the logic previously held in Synapse stored procedures."><span class="tier"></span>Silver</button>
+                <button type="button" class="node node--gold" data-detail="Gold: dimensional (star-schema) models ready for consumption."><span class="tier"></span>Gold</button>
+              </div>
+              <div class="arch-stage">
+                <p class="arch-label">Serving</p>
+                <button type="button" class="node" data-detail="Star-schema semantic models decoupled from the physical source and served with Direct Lake, so moving the source does not break reports."><img src="assets/icons/star-schema.svg" alt="">Semantic models<small>Direct Lake</small></button>
+              </div>
+              <div class="arch-stage">
+                <p class="arch-label">Consumption</p>
+                <button type="button" class="node" data-detail="Power BI reports for Treasury, regulatory and commercial use cases."><img src="assets/icons/powerbi.svg" alt="">Power BI</button>
+              </div>
             </div>
-            <div class="section-content">
-              <div class="tab-section-content active" id="l1ml">
-                <h3>Jr. Analista de Datos <span>· Linea 1 Metro de Lima</span></h3>
-                <p class="date">2024 — PRESENTE</p>
-                <ul>
-                  <li>Desarrollé un proyecto BI desde cero para optimizar el control de un proyecto clave para la operatividad y continuidad del servicio. Automatizando reportes y dashboards en Power BI, reduje en un 90% el tiempo de generación de informes. Además, mejoré la toma de decisiones al proporcionar KPIs en tiempo real e insights accionables.</li>
-                  <li>Automaticé procesos de ETL con Python, Power Query y SQL, mejorando la eficiencia en el manejo de datos.</li>
-                  <li>Automaticé etapas claves de los procesos, eliminando tareas manuales repetitivas mediante Power Automate, consultas SQL y librerías de Python, lo que optimizó el flujo de trabajo y redujo errores operativos.</li>
-                  <li>Paralelicé mis flujos de trabajo (workflows) en máquinas virtuales con Hyper-V o con Amazon Workspaces, optimizando el procesamiento de datos. </li>
-                  <li>Desarrollé un proyecto de Machine Learning para el reconocimiento de texto en imágenes (OCR), permitiendo la extracción automatizada de datos para su posterior análisis. Este proceso optimiza la ingesta de datos en reportes BI, reduciendo el trabajo manual y mejorando la precisión en la captura de información.</li>
-                </ul>
-              </div>
-      
-              <div class="tab-section-content" id="bn">
-                <h3>Practicante Profesional <span>· Banco de la Nación</span></h3>
-                <p class="date">2023 — 2024</p>
-                <ul>
-                  <li>Desarrollo de procesos ETL, administración de bases de datos y generación de reportes en Power BI, MS Access, y Excel</li>
-                  <li>Usé el lenguaje de programación Visual Basic For Applications (VBA) para analizar datos y automatizar tareas.</li>
-                </ul>
-              </div>
+            <div class="arch-rails">
+              <button type="button" class="node node--rail" data-detail="DEV / QA / PRD environments with Git version control and Fabric Deployment Pipelines, for traceable, controlled promotions."><img src="assets/icons/cicd.svg" alt="">DEV → QA → PRD · Git + Deployment Pipelines</button>
+              <button type="button" class="node node--rail" data-detail="Synapse vs. Fabric reconciliation with row counts, weighted sums and per-row hashes."><img src="assets/icons/eye.svg" alt="">Reconciliation · counts · weighted sums · row hashes</button>
+            </div>
+            <p class="arch-detail" aria-live="polite"></p>
+          </div>
+
+          <div class="case-cols">
+            <div>
+              <h4>My role</h4>
+              <ul class="ticks">
+                <li>Took part in the platform design: environment strategy and Bronze / Silver / Gold layering.</li>
+                <li>Migrated stored-procedure logic to Spark notebooks orchestrated by Fabric pipelines.</li>
+                <li>Built the SAP R/3 → Fabric ingestion pipeline end to end.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Outcome</h4>
+              <ul class="ticks">
+                <li>Legacy logic moved off Synapse into a Lakehouse with versioned, environment-based delivery.</li>
+                <li>Migration validated row by row against the legacy platform.</li>
+              </ul>
             </div>
           </div>
-        </section>
+          <ul class="chips" aria-label="Stack">
+            <li class="chip"><img src="assets/icons/fabric.svg" alt="">Microsoft Fabric</li>
+            <li class="chip"><img src="assets/icons/spark.svg" alt="">PySpark</li>
+            <li class="chip"><img src="assets/icons/synapse.svg" alt="">Azure Synapse</li>
+            <li class="chip"><img src="assets/icons/adls.svg" alt="">ADLS Gen2</li>
+            <li class="chip"><img src="assets/icons/ssis.svg" alt="">SSIS</li>
+            <li class="chip"><img src="assets/icons/sap.svg" alt="">SAP Datasphere</li>
+            <li class="chip"><img src="assets/icons/git.svg" alt="">Git</li>
+          </ul>
+        </article>
+
+        <!-- CASE 2 — MCP SERVERS -->
+        <article class="case case--ai reveal" id="case-mcp">
+          <header class="case-head">
+            <p class="case-kind"><img src="assets/icons/claude.svg" alt="">AI engineering · Los Portales</p>
+            <h3>MCP servers: giving Claude read-only access to the data platform</h3>
+          </header>
+          <div class="case-cols">
+            <div><h4>Problem</h4><p>Diagnosing data issues, auditing stored procedures, reconciling systems and tracing lineage meant manual queries across several platforms.</p></div>
+            <div><h4>Solution</h4><p>Three Model Context Protocol servers in Python that let Claude query the platform directly — strictly read-only. I use them daily.</p></div>
+          </div>
+
+          <div class="mcp">
+            <div class="mcp-client">
+              <img src="assets/icons/claude.svg" alt="">
+              <strong>Claude</strong>
+              <span>MCP client</span>
+            </div>
+            <div class="mcp-guard" aria-label="Read-only guard enforced on the server">
+              <img src="assets/icons/lock.svg" alt="">
+              <span>Read-only<br>enforced server-side</span>
+            </div>
+            <ul class="mcp-servers">
+              <li class="mcp-server">
+                <p class="mcp-name"><img src="assets/icons/powerbi.svg" alt="">Semantic models &amp; lineage</p>
+                <p class="mcp-target">Fabric / Power BI</p>
+                <p class="mcp-proto">XMLA · ADOMD.NET · Power BI REST API</p>
+              </li>
+              <li class="mcp-server">
+                <p class="mcp-name"><img src="assets/icons/fabric.svg" alt="">Fabric SQL endpoints</p>
+                <p class="mcp-target">Lakehouses &amp; warehouses</p>
+                <p class="mcp-proto">T-SQL</p>
+              </li>
+              <li class="mcp-server">
+                <p class="mcp-name"><img src="assets/icons/sap.svg" alt="">SAP Datasphere / HANA</p>
+                <p class="mcp-target">SAP source data</p>
+                <p class="mcp-proto">HANA SQL</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="case-cols">
+            <div>
+              <h4>Design decisions</h4>
+              <ul class="ticks">
+                <li>Read-only guaranteed by the server, not just by instructions to the model.</li>
+                <li>OAuth authentication.</li>
+                <li>Used for diagnostics, stored-procedure audits, reconciliations and lineage.</li>
+              </ul>
+            </div>
+            <div class="stat-callout">
+              <strong>70+</strong>
+              <span>real workspaces tested against</span>
+            </div>
+          </div>
+          <ul class="chips" aria-label="Stack">
+            <li class="chip"><img src="assets/icons/python.svg" alt="">Python</li>
+            <li class="chip"><img src="assets/icons/mcp.svg" alt="">MCP</li>
+            <li class="chip"><img src="assets/icons/api.svg" alt="">XMLA · ADOMD.NET</li>
+            <li class="chip"><img src="assets/icons/powerbi.svg" alt="">Power BI REST API</li>
+            <li class="chip"><img src="assets/icons/sqlserver.svg" alt="">T-SQL</li>
+            <li class="chip"><img src="assets/icons/sap.svg" alt="">HANA SQL</li>
+            <li class="chip"><img src="assets/icons/lock.svg" alt="">OAuth</li>
+          </ul>
+        </article>
+
+        <!-- CASE 3 — GOVERNANCE -->
+        <article class="case case--metrics reveal" id="case-governance">
+          <header class="case-head">
+            <p class="case-kind"><img src="assets/icons/powerbi.svg" alt="">Analytics at scale · Los Portales</p>
+            <h3>Power BI governance at scale</h3>
+          </header>
+          <p class="case-lead">A PySpark notebook that inventories every workspace and semantic model in the organization, feeding a governance star schema and a natural-language data agent.</p>
+
+          <div class="metrics" aria-label="First inventory run">
+            <div class="metric"><strong data-count="34">34</strong><span>workspaces</span></div>
+            <div class="metric"><strong data-count="287">287</strong><span>items</span></div>
+            <div class="metric"><strong data-count="3304">3,304</strong><span>tables</span></div>
+            <div class="metric"><strong data-count="42492">42,492</strong><span>columns</span></div>
+            <div class="metric"><strong data-count="25295">25,295</strong><span>measures</span></div>
+            <div class="metric"><strong data-count="5146">5,146</strong><span>relationships</span></div>
+          </div>
+          <p class="metrics-note">First run of the inventory.</p>
+
+          <ol class="pipeline">
+            <li><img src="assets/icons/powerbi.svg" alt=""><strong>Workspaces &amp; models</strong><span>Organization-wide scan</span></li>
+            <li><img src="assets/icons/spark.svg" alt=""><strong>Inventory notebook</strong><span>PySpark + semantic-link</span></li>
+            <li><img src="assets/icons/star-schema.svg" alt=""><strong>Governance star schema</strong><span>Duplicate / orphan measures · measure → visual bridge</span></li>
+            <li><img src="assets/icons/robot.svg" alt=""><strong>Fabric Data Agent</strong><span>Natural-language questions over the measure catalog</span></li>
+          </ol>
+          <ul class="chips" aria-label="Stack">
+            <li class="chip"><img src="assets/icons/spark.svg" alt="">PySpark</li>
+            <li class="chip"><img src="assets/icons/sitemap.svg" alt="">semantic-link</li>
+            <li class="chip"><img src="assets/icons/powerbi.svg" alt="">Power BI</li>
+            <li class="chip"><img src="assets/icons/robot.svg" alt="">Fabric Data Agents</li>
+            <li class="chip"><img src="assets/icons/azuredevops.svg" alt="">Azure DevOps (Git)</li>
+          </ul>
+        </article>
+
+        <!-- CASE 4 — OCR -->
+        <article class="case case--ml reveal" id="case-ocr">
+          <header class="case-head">
+            <p class="case-kind"><img src="assets/icons/brain.svg" alt="">Machine learning · AENZA</p>
+            <h3>Deep-learning OCR: from scanned documents to BI</h3>
+          </header>
+          <div class="case-split">
+            <p class="case-lead">A text-recognition model that extracts and structures information from images, integrated into Business Intelligence reports.</p>
+            <div class="stat-callout stat-callout--big"><strong>&gt;80%</strong><span>less manual digitization time</span></div>
+          </div>
+          <ol class="ml-steps">
+            <li><span class="step-n">01</span><img src="assets/icons/opencv.svg" alt=""><strong>Preprocessing</strong><span>OpenCV</span></li>
+            <li><span class="step-n">02</span><img src="assets/icons/scan.svg" alt=""><strong>CNN</strong><span>Visual feature extraction</span></li>
+            <li><span class="step-n">03</span><img src="assets/icons/brain.svg" alt=""><strong>BiLSTM</strong><span>Sequence modeling</span></li>
+            <li><span class="step-n">04</span><img src="assets/icons/tensorflow.svg" alt=""><strong>CTC loss</strong><span>Training</span></li>
+            <li><span class="step-n">05</span><img src="assets/icons/tree.svg" alt=""><strong>Beam search + GPT-2</strong><span>Language-model decoding</span></li>
+            <li><span class="step-n">06</span><img src="assets/icons/chart.svg" alt=""><strong>CER</strong><span>Character error rate</span></li>
+            <li><span class="step-n">07</span><img src="assets/icons/spacy.svg" alt=""><strong>Regex + spaCy</strong><span>Field extraction</span></li>
+            <li><span class="step-n">08</span><img src="assets/icons/powerbi.svg" alt=""><strong>BI reports</strong><span>Structured output</span></li>
+          </ol>
+          <ul class="chips" aria-label="Stack">
+            <li class="chip"><img src="assets/icons/python.svg" alt="">Python</li>
+            <li class="chip"><img src="assets/icons/tensorflow.svg" alt="">TensorFlow</li>
+            <li class="chip"><img src="assets/icons/keras.svg" alt="">Keras</li>
+            <li class="chip"><img src="assets/icons/opencv.svg" alt="">OpenCV</li>
+            <li class="chip"><img src="assets/icons/scikitlearn.svg" alt="">Scikit-Learn</li>
+            <li class="chip"><img src="assets/icons/spacy.svg" alt="">spaCy</li>
+          </ul>
+        </article>
+
+        <!-- MORE WORK -->
+        <div class="sub-head reveal" id="more">
+          <h3>More engineering work</h3>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <p class="card-kind"><img src="assets/icons/qlik.svg" alt=""><span aria-hidden="true">→</span><img src="assets/icons/powerbi.svg" alt="">BI migration · Los Portales</p>
+            <h4>Qlik → Power BI migrations</h4>
+            <p>Treasury platform migration, including an anti-money-laundering regulatory report and the Guarantee Funds dataset — Gold dimensional models served with Direct Lake.</p>
+            <ul class="impact"><li><strong>100%</strong> reconciled with the source accounting report</li><li><strong>~S/ 11.4 M</strong> controlled across 2,000+ records, previously in Excel</li></ul>
+          </article>
+          <article class="card reveal">
+            <p class="card-kind"><img src="assets/icons/robot.svg" alt=""><img src="assets/icons/teams.svg" alt="">AI &amp; automation · Los Portales</p>
+            <h4>NL→SQL data agent in Microsoft Teams</h4>
+            <p>Fabric data agent over real-estate development costs, published to managers in Teams via Copilot Studio. Plus semantic-model refresh pipelines through the REST API and automated PDF report delivery.</p>
+            <ul class="mini-chips"><li>Fabric Data Agents</li><li>Copilot Studio</li><li>Power BI REST API</li><li>Python</li></ul>
+          </article>
+          <article class="card reveal">
+            <p class="card-kind"><img src="assets/icons/adf.svg" alt="">Observability · Los Portales</p>
+            <h4>Data Factory lineage parser</h4>
+            <p>Parses the Azure Data Factory ARM template — linked services, datasets, source, sink and stored procedures per activity — with secrets redacted. Feeds a stored-procedure lineage dashboard and trigger analysis.</p>
+            <ul class="mini-chips"><li>Python</li><li>Azure Data Factory</li><li>T-SQL</li><li>Power BI</li></ul>
+          </article>
+          <article class="card reveal">
+            <p class="card-kind"><img src="assets/icons/synapse.svg" alt="">DWH engineering · Los Portales</p>
+            <h4>Root-cause analysis on the warehouse</h4>
+            <p>Diagnosed failing stored procedures and fixed-asset amounts inflated 4×, audited business rules, and optimized procedures with HASH-distributed temporary tables.</p>
+            <ul class="mini-chips"><li>Azure Synapse</li><li>T-SQL</li><li>Microsoft Fabric</li></ul>
+          </article>
+          <article class="card reveal">
+            <p class="card-kind"><img src="assets/icons/sap.svg" alt=""><img src="assets/icons/sharepoint.svg" alt="">Finance BI · Los Portales</p>
+            <h4>Bank guarantee letters report</h4>
+            <p>Integrated with SAP and SharePoint to monitor the active position, budget vs. actual, credit-line usage, fees and expiry alerts.</p>
+            <ul class="mini-chips"><li>SAP</li><li>SharePoint</li><li>Power BI</li></ul>
+          </article>
+          <article class="card reveal" id="more-train">
+            <p class="card-kind"><img src="assets/icons/fabric.svg" alt="">ELT &amp; BI · AENZA</p>
+            <h4>Train maintenance control BI</h4>
+            <p class="mini-flow"><span>Dataflows Gen2</span><span>Lakehouse</span><span>T-SQL views</span><span>Materialized tables</span><span>Power BI</span></p>
+            <ul class="impact"><li><strong>−60%</strong> dashboard load time</li><li><strong>&gt;95%</strong> precision on budget deviations</li></ul>
+          </article>
+        </div>
+
+        <!-- PERSONAL LAB -->
+        <div class="sub-head reveal" id="lab">
+          <h3>Personal lab</h3>
+          <p>Side projects built end to end in Python. Private repositories — architecture at a glance.</p>
+        </div>
+        <div class="lab">
+          <article class="lab-card reveal">
+            <header>
+              <h4>Job Hunter Agent</h4>
+              <span class="badge">Daily on GitHub Actions</span>
+            </header>
+            <p>Searches remote job offers and scores how well each one fits my profile, with explainable results.</p>
+            <ol class="mini-flow"><li>Official job APIs</li><li>Connectors</li><li>Explainable matching 0–100</li><li>SQLite</li><li>Telegram</li></ol>
+            <p class="lab-note">Official APIs only · no auto-apply · strictly typed and tested</p>
+            <ul class="tool-icons" aria-label="Tools">
+              <li><img src="assets/icons/python.svg" alt="" title="Python"><span>Python</span></li>
+              <li><img src="assets/icons/pydantic.svg" alt="" title="Pydantic"><span>Pydantic</span></li>
+              <li><img src="assets/icons/sqlite.svg" alt="" title="SQLite"><span>SQLite</span></li>
+              <li><img src="assets/icons/telegram.svg" alt="" title="Telegram"><span>Telegram</span></li>
+              <li><img src="assets/icons/githubactions.svg" alt="" title="GitHub Actions"><span>Actions</span></li>
+              <li><img src="assets/icons/pytest.svg" alt="" title="pytest"><span>pytest</span></li>
+            </ul>
+          </article>
+          <article class="lab-card reveal">
+            <header>
+              <h4>Football Predictor Agent</h4>
+              <span class="badge badge--live">In production</span>
+            </header>
+            <p>Match prediction with continuous evaluation: every prediction is stored before kickoff and scored afterwards.</p>
+            <ol class="mini-flow"><li>Data sources</li><li>Raw (hashed)</li><li>Processed</li><li>Point-in-time features</li><li>Poisson · Elo · ML · ensemble</li><li>Immutable predictions</li><li>Evaluation</li></ol>
+            <p class="lab-note">No future data leaks into features · models promoted only with backtest evidence</p>
+            <ul class="tool-icons" aria-label="Tools">
+              <li><img src="assets/icons/python.svg" alt="" title="Python"><span>Python</span></li>
+              <li><img src="assets/icons/postgresql.svg" alt="" title="PostgreSQL"><span>PostgreSQL</span></li>
+              <li><img src="assets/icons/neon.svg" alt="" title="Neon"><span>Neon</span></li>
+              <li><img src="assets/icons/sqlalchemy.svg" alt="" title="SQLAlchemy"><span>SQLAlchemy</span></li>
+              <li><img src="assets/icons/scikitlearn.svg" alt="" title="scikit-learn"><span>scikit-learn</span></li>
+              <li><img src="assets/icons/tree.svg" alt="" title="LightGBM"><span>LightGBM</span></li>
+              <li><img src="assets/icons/githubactions.svg" alt="" title="GitHub Actions"><span>Actions</span></li>
+              <li><img src="assets/icons/telegram.svg" alt="" title="Telegram"><span>Telegram</span></li>
+            </ul>
+          </article>
+          <article class="lab-card reveal">
+            <header>
+              <h4>BVL Quant Intelligence</h4>
+              <span class="badge">Paper trading</span>
+            </header>
+            <p>Quantitative analysis, forecasting and paper trading for US stocks and ETFs, with continuous learning.</p>
+            <ol class="mini-flow"><li>Free official sources</li><li>Ingestion + quality rules</li><li>Bitemporal storage</li><li>Point-in-time features</li><li>Walk-forward training</li><li>Signals · paper trading</li><li>Evaluation &amp; reports</li></ol>
+            <p class="lab-note">Benchmarked honestly against buy-and-hold SPY after costs · no real orders</p>
+            <ul class="tool-icons" aria-label="Tools">
+              <li><img src="assets/icons/python.svg" alt="" title="Python"><span>Python</span></li>
+              <li><img src="assets/icons/postgresql.svg" alt="" title="PostgreSQL"><span>PostgreSQL</span></li>
+              <li><img src="assets/icons/sqlalchemy.svg" alt="" title="SQLAlchemy"><span>SQLAlchemy</span></li>
+              <li><img src="assets/icons/scikitlearn.svg" alt="" title="scikit-learn"><span>scikit-learn</span></li>
+              <li><img src="assets/icons/tree.svg" alt="" title="LightGBM"><span>LightGBM</span></li>
+              <li><img src="assets/icons/numpy.svg" alt="" title="NumPy"><span>NumPy</span></li>
+              <li><img src="assets/icons/cloudflare.svg" alt="" title="Cloudflare Workers"><span>Workers</span></li>
+              <li><img src="assets/icons/telegram.svg" alt="" title="Telegram"><span>Telegram</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 SKILLS ===================== -->
+    <section id="skills" class="section section--alt">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span>04</span> Technical skills</p>
+          <h2>Tools I use in production — and how deeply.</h2>
+          <ul class="legend" aria-label="Legend">
+            <li><span class="lv lv--core"></span>Core — repeated, in-depth production use</li>
+            <li><span class="lv lv--pro"></span>Professional — real projects</li>
+            <li><span class="lv lv--fam"></span>Familiar — occasional use</li>
+            <li><span class="lv lv--lab"></span>Personal projects</li>
+          </ul>
+        </header>
+
+        <div class="skill-grid">
+          <section class="skill-group reveal">
+            <h3><img src="assets/icons/medallion.svg" alt="">Data engineering</h3>
+            <ul class="chips">
+              <li class="chip chip--core"><img src="assets/icons/sqlserver.svg" alt="">SQL / T-SQL</li>
+              <li class="chip chip--core"><img src="assets/icons/fabric.svg" alt="">Microsoft Fabric</li>
+              <li class="chip chip--core"><img src="assets/icons/star-schema.svg" alt="">Dimensional modeling</li>
+              <li class="chip chip--pro"><img src="assets/icons/spark.svg" alt="">PySpark</li>
+              <li class="chip chip--pro"><img src="assets/icons/synapse.svg" alt="">Azure Synapse</li>
+              <li class="chip chip--pro"><img src="assets/icons/adf.svg" alt="">Azure Data Factory</li>
+              <li class="chip chip--pro"><img src="assets/icons/adls.svg" alt="">ADLS Gen2</li>
+              <li class="chip chip--pro"><img src="assets/icons/sqlserver.svg" alt="">SQL Server</li>
+              <li class="chip chip--pro"><img src="assets/icons/ssis.svg" alt="">SSIS</li>
+              <li class="chip chip--pro"><img src="assets/icons/medallion.svg" alt="">Medallion architecture</li>
+            </ul>
+          </section>
+
+          <section class="skill-group reveal">
+            <h3><img src="assets/icons/powerbi.svg" alt="">BI &amp; semantic modeling</h3>
+            <ul class="chips">
+              <li class="chip chip--core"><img src="assets/icons/powerbi.svg" alt="">Power BI</li>
+              <li class="chip chip--core"><img src="assets/icons/powerbi.svg" alt="">DAX</li>
+              <li class="chip chip--core"><img src="assets/icons/table.svg" alt="">Power Query (M)</li>
+              <li class="chip"><img src="assets/icons/bolt.svg" alt="">Direct Lake</li>
+              <li class="chip"><img src="assets/icons/api.svg" alt="">XMLA · ADOMD.NET</li>
+              <li class="chip"><img src="assets/icons/api.svg" alt="">Power BI REST API</li>
+              <li class="chip"><img src="assets/icons/sitemap.svg" alt="">semantic-link</li>
+              <li class="chip chip--fam"><img src="assets/icons/qlik.svg" alt="">Qlik</li>
+            </ul>
+          </section>
+
+          <section class="skill-group reveal">
+            <h3><img src="assets/icons/azure.svg" alt="">Cloud &amp; DevOps</h3>
+            <ul class="chips">
+              <li class="chip chip--pro"><img src="assets/icons/azure.svg" alt="">Microsoft Azure</li>
+              <li class="chip chip--pro"><img src="assets/icons/entra.svg" alt="">Entra ID</li>
+              <li class="chip chip--pro"><img src="assets/icons/git.svg" alt="">Git / GitHub</li>
+              <li class="chip chip--pro"><img src="assets/icons/azuredevops.svg" alt="">Azure DevOps</li>
+              <li class="chip chip--pro"><img src="assets/icons/cicd.svg" alt="">CI/CD · Deployment Pipelines</li>
+              <li class="chip"><img src="assets/icons/server.svg" alt="">Hyper-V</li>
+              <li class="chip"><img src="assets/icons/cloud.svg" alt="">AWS WorkSpaces</li>
+            </ul>
+          </section>
+
+          <section class="skill-group reveal">
+            <h3><img src="assets/icons/brain.svg" alt="">Machine learning &amp; AI</h3>
+            <ul class="chips">
+              <li class="chip chip--pro"><img src="assets/icons/tensorflow.svg" alt="">TensorFlow / Keras</li>
+              <li class="chip chip--pro"><img src="assets/icons/brain.svg" alt="">Deep learning · CNN, LSTM</li>
+              <li class="chip chip--pro"><img src="assets/icons/opencv.svg" alt="">OpenCV · OCR</li>
+              <li class="chip chip--pro"><img src="assets/icons/numpy.svg" alt="">NumPy</li>
+              <li class="chip chip--pro"><img src="assets/icons/mcp.svg" alt="">MCP</li>
+              <li class="chip chip--pro"><img src="assets/icons/robot.svg" alt="">NL→SQL agents · Copilot Studio</li>
+              <li class="chip chip--fam"><img src="assets/icons/scikitlearn.svg" alt="">Scikit-Learn</li>
+              <li class="chip chip--fam"><img src="assets/icons/pytorch.svg" alt="">PyTorch</li>
+              <li class="chip chip--fam"><img src="assets/icons/spacy.svg" alt="">spaCy</li>
+              <li class="chip chip--lab"><img src="assets/icons/tree.svg" alt="">LightGBM</li>
+            </ul>
+          </section>
+
+          <section class="skill-group reveal">
+            <h3><img src="assets/icons/python.svg" alt="">Programming</h3>
+            <ul class="chips">
+              <li class="chip chip--core"><img src="assets/icons/python.svg" alt="">Python</li>
+              <li class="chip chip--core"><img src="assets/icons/sqlserver.svg" alt="">SQL</li>
+              <li class="chip chip--core"><img src="assets/icons/pandas.svg" alt="">Pandas</li>
+              <li class="chip chip--pro"><img src="assets/icons/vba.svg" alt="">VBA</li>
+              <li class="chip chip--fam"><img src="assets/icons/csharp.svg" alt="">C#</li>
+            </ul>
+          </section>
+
+          <section class="skill-group reveal">
+            <h3><img src="assets/icons/sap.svg" alt="">Data sources</h3>
+            <ul class="chips">
+              <li class="chip chip--pro"><img src="assets/icons/sap.svg" alt="">SAP R/3 · Datasphere · HANA</li>
+              <li class="chip chip--fam"><img src="assets/icons/salesforce.svg" alt="">Salesforce</li>
+              <li class="chip"><img src="assets/icons/sharepoint.svg" alt="">SharePoint</li>
+            </ul>
+          </section>
+
+          <section class="skill-group reveal">
+            <h3><img src="assets/icons/route.svg" alt="">Automation &amp; ways of working</h3>
+            <ul class="chips">
+              <li class="chip chip--pro"><img src="assets/icons/powerautomate.svg" alt="">Power Automate</li>
+              <li class="chip chip--pro"><img src="assets/icons/jira.svg" alt="">Scrum · Jira</li>
+              <li class="chip chip--pro"><img src="assets/icons/confluence.svg" alt="">Confluence</li>
+              <li class="chip chip--fam"><img src="assets/icons/selenium.svg" alt="">Selenium</li>
+            </ul>
+          </section>
+
+          <section class="skill-group reveal">
+            <h3><img src="assets/icons/cpu.svg" alt="">Software engineering (personal lab)</h3>
+            <ul class="chips">
+              <li class="chip chip--lab"><img src="assets/icons/postgresql.svg" alt="">PostgreSQL</li>
+              <li class="chip chip--lab"><img src="assets/icons/sqlalchemy.svg" alt="">SQLAlchemy</li>
+              <li class="chip chip--lab"><img src="assets/icons/sqlite.svg" alt="">SQLite</li>
+              <li class="chip chip--lab"><img src="assets/icons/pydantic.svg" alt="">Pydantic</li>
+              <li class="chip chip--lab"><img src="assets/icons/pytest.svg" alt="">pytest</li>
+              <li class="chip chip--lab"><img src="assets/icons/githubactions.svg" alt="">GitHub Actions</li>
+              <li class="chip chip--lab"><img src="assets/icons/cloudflare.svg" alt="">Cloudflare Workers</li>
+            </ul>
+          </section>
+        </div>
+        <p class="skills-note">Chips without a level marker are tools used inside production projects listed above.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 05 EDUCATION ===================== -->
+    <section id="education" class="section">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span>05</span> Education <span class="certs-title">&amp; certifications</span></p>
+          <h2>A mathematician's foundation.</h2>
+        </header>
+        <div class="edu-grid">
+          <article class="edu-card reveal">
+            <img src="assets/icons/school.svg" alt="">
+            <div>
+              <h3>Bachelor's degree in Mathematics</h3>
+              <p>Universidad Nacional Mayor de San Marcos (UNMSM)</p>
+              <p class="edu-when">2017 — 2022</p>
+            </div>
+          </article>
+          <article class="edu-card reveal">
+            <img src="assets/icons/language.svg" alt="">
+            <div>
+              <h3>Languages</h3>
+              <p>Spanish — native</p>
+              <p>English — B2</p>
+            </div>
+          </article>
+        </div>
+
+        <!--
+          CERTIFICACIONES — cómo añadir una:
+          copia este bloque DENTRO de <ul class="cert-list"></ul> (una <li> por certificación).
+          La sección "Certifications" aparece sola cuando la lista tiene al menos una <li>.
+
+          <li class="cert">
+            <img src="assets/icons/certificate.svg" alt="">
+            <div>
+              <h4>Microsoft Certified: Fabric Data Engineer Associate (DP-700)</h4>
+              <p>Microsoft · 2027</p>
+              <a href="https://learn.microsoft.com/api/credentials/share/..." target="_blank" rel="noopener">Verify credential</a>
+            </div>
+          </li>
+        -->
+        <div class="certs reveal">
+          <h3>Certifications</h3>
+          <ul class="cert-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 06 CONTACT ===================== -->
+    <section id="contact" class="section section--contact">
+      <div class="wrap">
+        <header class="section-head section-head--center reveal">
+          <p class="eyebrow"><span>06</span> Contact &amp; profiles</p>
+          <h2>Let's build reliable data platforms.</h2>
+          <p class="section-intro">Open to Data Engineer, Analytics Engineer, BI Engineer and ML / AI Engineer roles — remote from Lima, Peru (UTC−5).</p>
+        </header>
+        <ul class="contact-links reveal">
+          <li><a href="mailto:jfmo.montalvo@gmail.com"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383l-4.758 2.855L15 11.114v-5.73zm-.034 6.878L9.271 8.82 8 9.583 6.728 8.82l-5.694 3.44A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.739zM1 11.114l4.758-2.876L1 5.383v5.73z"/></svg><span>Email</span><small>jfmo.montalvo@gmail.com</small></a></li>
+          <li><a href="https://www.linkedin.com/in/jesus-fernando-montalvo-olazabal/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg><span>LinkedIn</span><small>jesus-fernando-montalvo-olazabal</small></a></li>
+          <li><a href="https://github.com/jesuusmontalvo" target="_blank" rel="noopener"><img src="assets/icons/github.svg" alt=""><span>GitHub</span><small>@jesuusmontalvo</small></a></li>
+          <li><a href="https://www.youtube.com/@DevFernando" target="_blank" rel="noopener"><img src="assets/icons/youtube.svg" alt=""><span>YouTube</span><small>@DevFernando</small></a></li>
+          <li><a href="https://www.kaggle.com/fernandomontalvo" target="_blank" rel="noopener"><img src="assets/icons/kaggle.svg" alt=""><span>Kaggle</span><small>fernandomontalvo</small></a></li>
+          <li><a href="assets/cv/Jesus-Montalvo-CV.pdf" data-cv target="_blank" rel="noopener" class="contact-cv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M7 11l5 5l5-5"/><path d="M12 4v12"/></svg><span>Download CV</span><small>PDF</small></a></li>
+        </ul>
+      </div>
     </section>
   </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Jesús Fernando Montalvo Olazabal · Built with HTML, CSS &amp; vanilla JS — the network in the hero is a live canvas.</p>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
